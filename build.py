@@ -244,6 +244,13 @@ def main():
         '<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs>'
         '<rect x="26" y="8" width="12" height="34" rx="6" fill="url(#g)"/><circle cx="32" cy="45" r="10" fill="#2B6BFF"/></svg>')
     (OUT / "sitemap.xml").write_text(sitemap())
+    # paid landing pages (noindex, not in sitemap)
+    import landing
+    from tempcolor import city_tone
+    (OUT / "lp").mkdir()
+    (OUT / "lp" / "index.html").write_text(landing.general_lp(SITE), encoding="utf-8")
+    for c in CITIES:
+        (OUT / "lp" / f"ac-repair-{c['key']}.html").write_text(landing.city_lp(c, SITE, city_tone(c)), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['domain']}/sitemap.xml\n")
     print("Built", len(PAGES), "pages into", OUT)
     ph = [c["name"] for c in CITIES if c["phone_is_placeholder"]]
