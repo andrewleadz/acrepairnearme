@@ -2,7 +2,7 @@
 
 Rules for these pages (keep them when adding companies or cities):
 - Facts only, taken from the company's own website, with the source linked on the page.
-- The company's own phone number and website are shown in full and work as normal links.
+- No company contact details (phone, website links, contact buttons). The company's site is cited only as a source.
 - The yellow "Find an HVAC pro" button goes to OUR referral line. It is styled differently from the
   company's contact card, and the note beside it says the call does not go to the company.
 - No ratings, no reviews, no rankings. Companies are listed alphabetically. No paid placement.
@@ -168,20 +168,8 @@ company on this page. We may be paid for referrals. Line: {c['phone_display']}.<
 </div>"""
 
 
-def _contact_card(co):
-    rows = []
-    rows.append(f'<a class="co-phone" href="{_e(co["website"])}" target="_blank" rel="noopener nofollow">Visit {_e(_short(co))}\'s website</a>')
-    if co.get("address"):
-        rows.append(f'<div class="co-addr">{_e(co["address"])}</div>')
-    return f"""<div class="co-card">
-<div class="co-card-label">Contact {_e(_short(co))} directly</div>
-{"".join(rows)}
-<small>For the company's own contact details, use its website. Checked {CHECKED}.</small>
-</div>"""
-
-
 def _facts(co):
-    rows = [("Serving Tulsa since" if co.get("since") else "Founded", co["since"] or "Not stated on the page we checked"),
+    rows = ([("Address", co["address"])] if co.get("address") else []) + [("Serving Tulsa since" if co.get("since") else "Founded", co["since"] or "Not stated on the page we checked"),
             ("Services", ", ".join(co["services"])),
             ("Service area", co["area"]),
             ("License", co["license"]),
@@ -226,10 +214,7 @@ def profile_page(c, co, others, site):
     body = _head(crumb, f"{_e(co['name'])}: {_e(n)}, {c['st']}",
                  f"Company profile. Facts from the company's website, checked {CHECKED}.") + f"""
 <article class="article co-page">
-<div class="co-top">
-{_contact_card(co)}
 {referral_box(c, _short(co))}
-</div>
 
 <h2>About {_e(_short(co))}</h2>
 <p>{_e(co['about'])}</p>
@@ -272,14 +257,14 @@ def directory_page(c, cos, site):
 <h3><a href="{profile_slug(c, co)}">{_e(co['name'])}</a></h3>
 <p>{_e(since)}{_e(", ".join(co['services'][:5]))}.</p>
 {addr}
-<p class="co-list-links"><a href="{_e(co['website'])}" target="_blank" rel="noopener nofollow">Website</a> <span class="sep">|</span> <a href="{profile_slug(c, co)}">Full profile</a></p>
+<p class="co-list-links"><a href="{profile_slug(c, co)}">Full profile</a></p>
 </div>""")
     count = len(cos)
     body = _head(f'<a href="{c["slug"]}">{_e(n)}</a> › HVAC companies',
                  f"HVAC companies in {_e(n)}, {c['st']}",
                  f"{count} local heating and air companies. Checked {CHECKED}.") + f"""
 <article class="article co-page">
-<div class="tldr"><strong>Quick answer</strong>Below are {count} heating and air companies that serve {_e(n)}, with each company's website, address and license details. They are listed alphabetically, not ranked. If you'd rather not call around, the <strong>Find an HVAC pro</strong> button connects you with a licensed local company through our free referral line.</div>
+<div class="tldr"><strong>Quick answer</strong>Below are {count} heating and air companies that serve {_e(n)}, with each company's address, services and license details. They are listed alphabetically, not ranked. If you'd rather not call around, the <strong>Find an HVAC pro</strong> button connects you with a licensed local company through our free referral line.</div>
 
 {referral_box(c)}
 
@@ -299,7 +284,7 @@ def directory_page(c, cos, site):
         "slug": directory_slug(c), "article": True, "crumb": "HVAC companies",
         "crumb_parent": (c["slug"], f"{n}, {c['st']}"),
         "title": f"HVAC Companies in {n}, {c['st']}: {count} Local AC & Furnace Contractors",
-        "description": (f"{count} heating and air companies that serve {n}, {c['st']}, with websites, addresses, "
+        "description": (f"{count} heating and air companies that serve {n}, {c['st']}, with addresses, "
                         f"services and license details from each company's website. Plus how to check a license."),
         "h1": f"HVAC companies in {n}, {c['st']}", "body": body, "tone": None,
         "phone_display": c["phone_display"], "phone_tel": c["phone_tel"],

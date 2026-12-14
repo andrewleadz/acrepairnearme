@@ -222,16 +222,8 @@ details[open] summary{margin-bottom:6px}
 .tldr li{margin:6px 0}
 
 /* Local company profiles: company contact (outlined, ink) vs our referral line (yellow, labeled) */
-.co-top{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 30px}
-.co-card{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:20px 22px}
-.co-card-label,.referral-head{font-weight:800;font-stretch:85%;font-size:20px;margin-bottom:12px}
-.co-phone{display:block;border:2px solid var(--ink);border-radius:999px;padding:12px 18px;text-align:center;font-weight:800;color:var(--ink);text-decoration:none;margin-bottom:10px}
-.co-phone:hover{background:var(--paper)}
-.co-web{display:block;margin-bottom:8px}
 .co-addr{color:var(--ink-2);font-size:16px;margin:4px 0}
-.co-card small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
 .referral-box{background:var(--ink);color:#fff;border-radius:20px;padding:20px 22px;position:relative;overflow:hidden;margin:0 0 24px}
-.co-top .referral-box{margin:0}
 .referral-box:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--spectrum)}
 .referral-box .btn-call{width:100%}
 .referral-note{color:#D6D4F0;font-size:14px;margin:12px 0 0;line-height:1.45}
@@ -243,5 +235,4 @@ details[open] summary{margin-bottom:6px}
 .co-list-item p{margin:4px 0;font-size:16px}
 .co-list-links .sep{color:var(--line);margin:0 6px}
 .co-indep{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
-@media(max-width:720px){.co-top{grid-template-columns:1fr}}
 .nowrap{white-space:nowrap}

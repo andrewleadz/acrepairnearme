@@ -271,7 +271,7 @@ def _companies_link(c):
         return ""
     k = len(cp.COMPANIES[c["key"]])
     return (f'<p><strong>Want to compare local companies?</strong> See our list of <a href="{cp.directory_slug(c)}">'
-            f'{k} HVAC companies in {c["name"]}</a>, with each company\'s website, address and license details.</p>')
+            f'{k} HVAC companies in {c["name"]}</a>, with each company\'s address, services and license details.</p>')
 
 
 def city_page(c, all_cities, article_shell, finder):
