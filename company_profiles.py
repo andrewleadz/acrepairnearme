@@ -170,14 +170,13 @@ company on this page. We may be paid for referrals. Line: {c['phone_display']}.<
 
 def _contact_card(co):
     rows = []
-    rows.append(f'<a class="co-phone" href="tel:{_tel(co["phone"])}" data-call="company">Call {_e(_short(co))}: <span class="nowrap">{_e(co["phone"])}</span></a>')
-    rows.append(f'<a class="co-web" href="{_e(co["website"])}" target="_blank" rel="noopener nofollow">Visit the company\'s website</a>')
+    rows.append(f'<a class="co-phone" href="{_e(co["website"])}" target="_blank" rel="noopener nofollow">Visit {_e(_short(co))}\'s website</a>')
     if co.get("address"):
         rows.append(f'<div class="co-addr">{_e(co["address"])}</div>')
     return f"""<div class="co-card">
 <div class="co-card-label">Contact {_e(_short(co))} directly</div>
 {"".join(rows)}
-<small>This is the company's own number and website, as shown on its site on {CHECKED}.</small>
+<small>For the company's own contact details, use its website. Checked {CHECKED}.</small>
 </div>"""
 
 
@@ -250,8 +249,8 @@ def profile_page(c, co, others, site):
 <ul class="sources"><li>{_e(co['name'])}: <a href="{_e(co['source'])}" target="_blank" rel="noopener nofollow">{_e(co['source'])}</a>, checked {CHECKED}.</li></ul>
 </article>"""
     where = c["st"] if _short(co).endswith(n) else f"{n}, {c['st']}"
-    title = f"{_short(co)}, {where}: Phone, Services & License"
-    desc = (f"{co['name']} in {n}, {c['st']}{since}: phone {co['phone']}, services, service area and license "
+    title = f"{_short(co)}, {where}: Services, Service Area & License"
+    desc = (f"{co['name']} in {n}, {c['st']}{since}: services, service area and license "
             f"details from the company's own website. Plus how to check any {c['state']} HVAC license.")
     return {
         "slug": profile_slug(c, co), "article": True, "crumb": _short(co),
@@ -273,14 +272,14 @@ def directory_page(c, cos, site):
 <h3><a href="{profile_slug(c, co)}">{_e(co['name'])}</a></h3>
 <p>{_e(since)}{_e(", ".join(co['services'][:5]))}.</p>
 {addr}
-<p class="co-list-links"><a href="tel:{_tel(co['phone'])}" data-call="company">{_e(co['phone'])}</a> <span class="sep">|</span> <a href="{_e(co['website'])}" target="_blank" rel="noopener nofollow">Website</a> <span class="sep">|</span> <a href="{profile_slug(c, co)}">Full profile</a></p>
+<p class="co-list-links"><a href="{_e(co['website'])}" target="_blank" rel="noopener nofollow">Website</a> <span class="sep">|</span> <a href="{profile_slug(c, co)}">Full profile</a></p>
 </div>""")
     count = len(cos)
     body = _head(f'<a href="{c["slug"]}">{_e(n)}</a> › HVAC companies',
                  f"HVAC companies in {_e(n)}, {c['st']}",
                  f"{count} local heating and air companies. Checked {CHECKED}.") + f"""
 <article class="article co-page">
-<div class="tldr"><strong>Quick answer</strong>Below are {count} heating and air companies that serve {_e(n)}, with each company's own phone number, address and license details. They are listed alphabetically, not ranked. If you'd rather not call around, the <strong>Find an HVAC pro</strong> button connects you with a licensed local company through our free referral line.</div>
+<div class="tldr"><strong>Quick answer</strong>Below are {count} heating and air companies that serve {_e(n)}, with each company's website, address and license details. They are listed alphabetically, not ranked. If you'd rather not call around, the <strong>Find an HVAC pro</strong> button connects you with a licensed local company through our free referral line.</div>
 
 {referral_box(c)}
 
@@ -290,7 +289,7 @@ def directory_page(c, cos, site):
 {_checklist(c)}
 
 <h2>How this list was put together</h2>
-<p>We included companies that have a working website listing a {_e(n)}-area address or phone number, the services they offer and license information we could check against. Each fact on a profile comes from that company's own site, and the source is linked at the bottom of the profile. We don't use ratings or reviews, and companies can't pay to be added or moved up.</p>
+<p>We included companies that have a working website listing a {_e(n)}-area address or service area, the services they offer and license information we could check against. Each fact on a profile comes from that company's own site, and the source is linked at the bottom of the profile. We don't use ratings or reviews, and companies can't pay to be added or moved up.</p>
 
 {_independence()}
 
@@ -300,7 +299,7 @@ def directory_page(c, cos, site):
         "slug": directory_slug(c), "article": True, "crumb": "HVAC companies",
         "crumb_parent": (c["slug"], f"{n}, {c['st']}"),
         "title": f"HVAC Companies in {n}, {c['st']}: {count} Local AC & Furnace Contractors",
-        "description": (f"{count} heating and air companies that serve {n}, {c['st']}, with phone numbers, addresses, "
+        "description": (f"{count} heating and air companies that serve {n}, {c['st']}, with websites, addresses, "
                         f"services and license details from each company's website. Plus how to check a license."),
         "h1": f"HVAC companies in {n}, {c['st']}", "body": body, "tone": None,
         "phone_display": c["phone_display"], "phone_tel": c["phone_tel"],
