@@ -265,6 +265,15 @@ def _faqs(c):
 
 
 # ---------------------------------------------------------------- page
+def _companies_link(c):
+    import company_profiles as cp
+    if not cp.has_directory(c):
+        return ""
+    k = len(cp.COMPANIES[c["key"]])
+    return (f'<p><strong>Want to compare local companies?</strong> See our list of <a href="{cp.directory_slug(c)}">'
+            f'{k} HVAC companies in {c["name"]}</a>, with each company\'s own phone number, address and license details.</p>')
+
+
 def city_page(c, all_cities, article_shell, finder):
     n, st = c["name"], c["st"]
     lic = html.escape(c["licensing"])
@@ -336,6 +345,7 @@ def city_page(c, all_cities, article_shell, finder):
 <p>{lic}</p>
 <p>Anyone who works with refrigerant also needs federal EPA Section 608 certification. Get the diagnostic fee, a written estimate and the warranty terms before work starts. Our guide to <a href="how-to-choose-an-ac-repair-company.html">vetting an HVAC company</a> has more on this.</p>
 
+{_companies_link(c)}
 <h2>Areas served near {n}</h2>
 <p>{near_me} {areas}</p>
 

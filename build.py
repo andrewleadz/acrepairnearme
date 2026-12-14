@@ -142,7 +142,7 @@ def layout(page):
 <header class="site-header"><div class="wrap">
   <a class="logo" href="index.html"><svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="3" y="0" width="10" height="26" rx="5" fill="url(#lg)"/><circle cx="8" cy="27" r="7" fill="#2B6BFF"/></svg>AC Repair Near Me</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
-  <a class="btn btn-call head-call" href="tel:{ptel}" data-call="header">📞 {pdisp}</a>
+  <a class="btn btn-call head-call" href="tel:{ptel}" data-call="header">📞 {page.get("head_call_text", pdisp)}</a>
 </div></header>
 <main id="main">
 {body}
@@ -167,7 +167,7 @@ def layout(page):
   </div>
   <p class="fine">AC Repair Near Me is an independent information site, not an HVAC contractor. Prices shown are national ranges from published cost surveys and will vary in your area. Calls to the number on this site are answered by or forwarded to independent, licensed HVAC service providers in your area; we may be paid for referrals. Always use a licensed, insured technician for electrical and refrigerant work. Last updated {SITE["updated_human"]}.</p>
 </div></footer>
-<a class="sticky-call" href="tel:{ptel}" data-call="sticky">📞 Call {pdisp}</a>
+<a class="sticky-call" href="tel:{ptel}" data-call="sticky">📞 {page.get("sticky_text", "Call " + pdisp)}</a>
 {CALL_JS}
 </body>
 </html>
@@ -206,6 +206,8 @@ for _g in _ng.GUIDES:
     PAGES.append({"slug": _g["slug"], "article": True, "crumb": _g["crumb"], "tone": _g["tone"],
                   "title": _g["title"], "description": _g["description"], "h1": _g["h1"], "faqs": _g["faqs"],
                   "body": article(_g["crumb"], _g["h1"], _g["tldr"], _g["content"])})
+import company_profiles as _cp  # noqa: E402
+PAGES += _cp.build(CITIES, SITE)
 from study import study_page  # noqa: E402
 PAGES.append(study_page(CITIES, SITE))
 import brands as _brands  # noqa: E402
