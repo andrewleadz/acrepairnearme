@@ -11,6 +11,10 @@ Plain HTML/CSS, no build step needed to host. Upload the contents of this folder
 3. Add Google Search Console, verify the domain, and submit `https://acrepairnearme.com/sitemap.xml`.
 4. Set your number in `build.py` (SITE phone_display / phone_tel) and run `python3 build.py`. Optional: add Google Analytics; every call button fires a `click_to_call` event if `gtag` is present.
 
+## Page addresses
+Public addresses have no `.html` (for example `/ac-repair-cost`). Keep writing `.html` in the source files;
+`clean_urls()` in `build.py` converts links, canonical tags and the sitemap, and redirects the old addresses.
+
 ## City phone numbers
 Each of the 50 city pages has its own click-to-call number. Open `city_phones.csv` (in the source folder),
 fill in the `phone` column for each city (any format, e.g. 602-555-1234), then run `python3 build.py`.
