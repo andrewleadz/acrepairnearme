@@ -358,6 +358,7 @@ def build_pages(SITE, article, finder, CITIES=()):
 
 <h2>What emergency AC repair costs</h2>
 <p>You'll pay the normal price of the repair (see our <a href="ac-repair-cost.html">AC repair cost guide</a>) plus a higher after-hours service fee. Ask for that fee up front, and ask whether it's credited toward the repair.</p>
+<p>In a dry climate with cool nights, you can sometimes wait for regular hours. See our tips for <a href="ac-repair-albuquerque-nm.html#emergency">emergency AC repair in Albuquerque</a>.</p>
 
 <h2>Where a dead AC is most dangerous</h2>
 <p>In the hottest metros, summer nights barely cool off, so a house without AC keeps heating up overnight. Each of these guides has a local number and tips for that area:</p>
@@ -461,6 +462,7 @@ def build_pages(SITE, article, finder, CITIES=()):
 <li>Ask about federal tax credits, utility rebates and manufacturer promotions for efficient equipment, and check current eligibility, since these programs change.</li>
 <li>Check the warranty on your current unit. A covered compressor can change the math.</li>
 </ul>
+<p>Cities often require a permit for a new system. See the local rules for <a href="ac-repair-raleigh-nc.html">Raleigh</a> and <a href="ac-repair-albuquerque-nm.html">Albuquerque</a>, including swapping a swamp cooler for refrigerated air.</p>
 <p>See what individual repairs usually cost in our <a href="ac-repair-cost.html">AC repair cost guide</a>.</p>
 """),
     })

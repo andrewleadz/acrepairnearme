@@ -8,6 +8,7 @@ import html
 from tempcolor import city_tone, temp_color
 from skyline import skyline_svg
 from collections import OrderedDict
+from local_content import LOCAL
 
 
 def _pick(c, salt, options):
@@ -317,12 +318,23 @@ def city_page(c, all_cities, article_shell, finder):
         f"<strong>Quick checks first:</strong> is the thermostat set right? Any tripped breakers? Is the filter clogged?{' Are the furnace vent pipes outside clear of snow?' if _heat_level(c) in ('severe', 'cold') else ''} See our <a href=\"ac-not-cooling.html\">troubleshooting checklist</a> for more.",
     ])
 
+    L = LOCAL.get(c["key"], {})
+    if L:
+        tldr = " " + L["tldr"].format(phone=phone)
+        near_me, areas, safety = "", L["areas"], L["safety"]
+    climate = L.get("climate") or f"<p>{_climate_para(c)}</p>\n<p>{c['note']}</p>"
+    climate_h = L.get("climate_h") or f"{n}'s climate and your HVAC system"
+    ac = L.get("ac", ac)
+    ht = L.get("heat") or f"<p>{_heat_intro(c)}</p>\n{ht}"
+    heat_h = L.get("heat_h") or f"Common heating problems in {n}"
+    cost = L.get("cost") or _cost_para(c)
+    local_sources = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{t}</a></li>\n' for t, u in L.get("sources", []))
+
     content = f"""
 {finder("c", c['phone_display'], c['phone_tel'], f"Talk to an HVAC pro in {n}")}
 
-<h2>{n}'s climate and your HVAC system</h2>
-<p>{_climate_para(c)}</p>
-<p>{c['note']}</p>
+<h2>{climate_h}</h2>
+{climate}
 <div class="table-scroll"><table>
 <tr><th></th><th>Avg high</th><th>Avg low</th></tr>
 <tr><td>July</td><td>{c['jh']}°F</td><td>{c['jl']}°F</td></tr>
@@ -331,20 +343,21 @@ def city_page(c, all_cities, article_shell, finder):
 
 <h2>Common AC problems in {n}</h2>
 {ac}
+{L.get('extra', '')}
 
-<h2>Common heating problems in {n}</h2>
-<p>{_heat_intro(c)}</p>
+<h2>{heat_h}</h2>
 {ht}
 
 <div class="warn">{safety}</div>
 
 <h2>What AC and furnace repair costs in {n}</h2>
-<p>{_cost_para(c)} For more detail, see our <a href="ac-repair-cost.html">AC repair price guide</a> and <a href="furnace-repair.html">what furnace repairs cost</a>.</p>
+<p>{cost} For more detail, see our <a href="ac-repair-cost.html">AC repair price guide</a> and <a href="furnace-repair.html">what furnace repairs cost</a>.</p>
 
 <h2>Checking an HVAC contractor's license in {c['state']}</h2>
 <p>{lic}</p>
 <p>Anyone who works with refrigerant also needs federal EPA Section 608 certification. Get the diagnostic fee, a written estimate and the warranty terms before work starts. Our guide to <a href="how-to-choose-an-ac-repair-company.html">vetting an HVAC company</a> has more on this.</p>
 
+{L.get('permit', '')}
 {_companies_link(c)}
 <h2>Areas served near {n}</h2>
 <p>{near_me} {areas}</p>
@@ -360,7 +373,7 @@ def city_page(c, all_cities, article_shell, finder):
 <ul class="sources">
 <li>Climate figures: NOAA 1991 to 2020 U.S. Climate Normals, via <a href="https://currentresults.com/Weather/US/average-city-temperatures-in-july.php" rel="nofollow noopener" target="_blank">Current Results</a> and the National Weather Service.</li>
 <li>Repair costs: national cost surveys cited in our <a href="ac-repair-cost.html">AC</a> and <a href="furnace-repair.html">furnace</a> cost guides.</li>
-</ul>
+{local_sources}</ul>
 """
     lo, hi = c["wl"] / 110 * 100, c["jh"] / 110 * 100
     w = hi - lo
@@ -378,14 +391,15 @@ def city_page(c, all_cities, article_shell, finder):
     return {
         "slug": c["slug"], "article": True, "crumb": f"{n}, {st}",
         "crumb_parent": ("ac-repair-cities.html", "Cities"),
-        "title": f"AC Repair Near Me in {n}, {st} | AC & Furnace Repair",
+        "title": L.get("title") or f"AC Repair Near Me in {n}, {st} | AC & Furnace Repair",
+        "updated": L.get("updated"),
         "description": _pick(c, "meta", [
             f"Looking for AC repair near you in {n}? Call {c['phone_display']} to reach a local HVAC technician. Common {n} problems, 2026 repair costs and {c['state']} license checks.",
             f"Need AC or furnace repair near you in {n}, {st}? Call {c['phone_display']}. Local climate tips, what repairs cost in 2026, and how to check a contractor's license.",
             f"AC out in {n}? Call {c['phone_display']} for AC and furnace repair near you. See common local problems, 2026 prices and {c['state']} licensing rules.",
         ]),
         "h1": f"AC & furnace repair in {n}, {st}",
-        "faqs": _faqs(c),
+        "faqs": [(q, a.format(disp=c["phone_display"])) for q, a in L["faqs"]] if L else _faqs(c),
         "phone_display": c["phone_display"], "phone_tel": c["phone_tel"],
         "city": c, "tone": city_tone(c),
         "body": body,
