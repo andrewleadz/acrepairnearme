@@ -441,7 +441,7 @@ def city_page(c, all_cities, article_shell, finder):
 <span class="climate-mark" style="left:{lo:.1f}%"></span><span class="climate-mark" style="left:{hi:.1f}%"></span></div>
 <div class="climate-labels"><span class="lo" style="left:{lo:.1f}%">{c['wl']}°F<small>January low</small></span><span class="hi" style="left:{hi:.1f}%">{c['jh']}°F<small>July high</small></span></div>
 </div>"""
-    body = article_shell(f'<a href="ac-repair-cities.html">Cities</a> › {n}, {st}', f"AC &amp; furnace repair in {n}, {st}", tldr, content, head_extra=skyline_svg(c) + climate_bar,
+    body = article_shell(f'<a href="ac-repair-cities.html">Cities</a> › {n}, {st}', f"AC &amp; furnace repair in {n}, {st}", tldr, content, faqs=False, head_extra=skyline_svg(c) + climate_bar,
                          cta_phone=(c["phone_display"], c["phone_tel"]),
                          cta_text=_pick(c, "cta", [f"Call to reach a licensed HVAC technician in the {n} area.",
                                                    f"One call connects you with a licensed technician who works in {n}.",

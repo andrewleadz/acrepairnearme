@@ -248,7 +248,7 @@ N = {
 "minneapolis": dict(
  t="Furnace & AC Repair in Minneapolis, MN | No-Heat Help",
  q="No heat in Minneapolis? That's an emergency in January. Check the furnace switch, filter and outside vent pipes, then call {phone}. If it's below zero, start dripping your faucets now so the pipes don't freeze.",
- w=["January nights in Minneapolis average {wl}°F, and some weeks never get above zero. A furnace that quits at bedtime can mean frozen pipes by morning. Then July shows up at {jh}°F and humid, as if none of it happened.",
+ w=["January nights in Minneapolis average {wl}°F, and some days never get above zero. A furnace that quits at bedtime can mean frozen pipes by morning. Then July shows up at {jh}°F and humid, as if none of it happened.",
     "South Minneapolis is full of story-and-a-half homes where the upstairs bedroom is an icebox in winter and a sauna in summer. Older houses in Northeast often have boilers and radiators. Newer homes have sealed furnaces that breathe through plastic pipes outside."],
  ac=[("Upstairs of a story-and-a-half","The knee walls and sloped ceilings leak heat. Air sealing and insulation make any AC work better."),
      ("Cottonwood on the coil","Early June fluff can blanket the unit. Power off, gentle rinse."),
