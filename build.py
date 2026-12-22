@@ -89,7 +89,7 @@ def layout(page):
     if page.get("article"):
         graph.append({
             "@type": "Article", "headline": page["h1"], "description": page["description"],
-            "mainEntityOfPage": url, "datePublished": SITE["updated"], "dateModified": SITE["updated"],
+            "mainEntityOfPage": url, "datePublished": SITE["updated"], "dateModified": (page.get("updated") or [SITE["updated"]])[0],
             "author": {"@id": d + "/#org"}, "publisher": {"@id": d + "/#org"},
         })
         crumbs = [("Home", d + "/")]
@@ -201,6 +201,9 @@ CITIES = load_cities()
 PAGES = build_pages(SITE, article, finder, CITIES)
 PAGES.append(directory_page(CITIES, finder, SITE))
 PAGES += [city_page(c, CITIES, article, finder) for c in CITIES]
+for _p in PAGES:
+    if _p.get("updated"):
+        _p["body"] = _p["body"].replace("Updated " + SITE["updated_human"], "Updated " + _p["updated"][1], 1)
 import newguides as _ng  # noqa: E402
 for _g in _ng.GUIDES:
     PAGES.append({"slug": _g["slug"], "article": True, "crumb": _g["crumb"], "tone": _g["tone"],
@@ -227,7 +230,7 @@ def sitemap():
             continue
         loc = SITE["domain"] + "/" + ("" if p["slug"] == "index.html" else p["slug"])
         pr = "1.0" if p["slug"] == "index.html" else "0.8"
-        rows.append(f"  <url><loc>{loc}</loc><lastmod>{SITE['updated']}</lastmod><priority>{pr}</priority></url>")
+        rows.append(f"  <url><loc>{loc}</loc><lastmod>{(p.get('updated') or [SITE['updated']])[0]}</lastmod><priority>{pr}</priority></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
 

@@ -86,6 +86,7 @@ GUIDES.append(dict(
 <h3>1. Clogged condensate drain line (most common)</h3>
 <p>Your AC pulls moisture out of the air, and that water drains through a PVC line. Over time, algae and sludge clog it. Water backs up, the pan overflows, and you get a leak.</p>
 <p><strong>The fix:</strong> find where the line exits outside, usually a small pipe near the outdoor unit or foundation. Seal a wet/dry vac hose over the end and run it for a minute or two to pull out the clog. If there's an access port (a capped "T" on the line near the indoor unit), flushing it afterward helps.</p>
+<p>Muggy cities see this most. Here's what to watch for with <a href="ac-repair-raleigh-nc.html">AC repair in Raleigh</a>, where many air handlers sit in the attic.</p>
 <h3>2. Frozen coil melting</h3>
 <p>If your AC iced up, the melting ice can overwhelm the pan. Fix the icing first: see <a href="ac-frozen.html">AC frozen</a>.</p>
 <h3>3. Cracked or rusted drain pan</h3>
@@ -151,7 +152,7 @@ GUIDES.append(dict(
 <h3>Capacitor</h3>
 <p>The capacitor gives the fan motor and compressor the jolt they need to start. It's the most common reason an outdoor unit won't run, especially after a heat wave. The part itself is cheap, and the repair usually takes under an hour. Details: <a href="ac-capacitor-replacement-cost.html">AC capacitor replacement cost</a>.</p>
 <h3>Contactor</h3>
-<p>The contactor is a switch that sends power to the outdoor unit when the thermostat calls for cooling. Its contacts can burn or pit, or insects can get stuck in it.</p>
+<p>The contactor is a switch that sends power to the outdoor unit when the thermostat calls for cooling. Its contacts can burn or pit, or insects can get stuck in it. Rooftop units, like many in <a href="ac-repair-albuquerque-nm.html">Albuquerque</a>, take extra sun and wind.</p>
 <h3>Thermostat wire</h3>
 <p>A thin low-voltage wire runs from the indoor unit to the outdoor unit. Lawn trimmers, pets and rodents can cut it, and the outdoor unit never gets the signal to start.</p>
 <h3>Compressor</h3>
@@ -212,6 +213,7 @@ GUIDES.append(dict(
 <li>For anything well above $400 during regular hours, get a second quote</li>
 </ul>
 <p>Not sure it's the capacitor? See <a href="outside-ac-unit-not-running.html">outside AC unit not running</a> for other causes.</p>
+<p>In the Triangle? See our local notes on <a href="ac-repair-raleigh-nc.html#capacitor">AC capacitor replacement in Raleigh</a>.</p>
 """ + SAFETY + _src([("This Old House: AC capacitor replacement cost (2026)", "https://www.thisoldhouse.com/heating-cooling/ac-capacitor-cost"),
                      ("Angi: AC capacitor replacement cost", "https://angi.com/articles/how-much-does-it-cost-replace-ac-capacitor.htm"),
                      ("HomeAdvisor: AC capacitor replacement cost", "https://www.homeadvisor.com/cost/heating-and-cooling/replace-ac-capacitor"),
