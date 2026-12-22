@@ -8,7 +8,56 @@ import html
 from tempcolor import city_tone, temp_color
 from skyline import skyline_svg
 from collections import OrderedDict
-from local_content import LOCAL
+from local_content import LOCAL as _HAND
+from local_south import S as _S
+from local_north import N as _N
+
+# Short tokens used in local_south.py / local_north.py
+_TOK = {
+    '[cap]': ('ac-capacitor-replacement-cost.html', 'What a capacitor repair costs'),
+    '[drain]': ('ac-leaking-water.html', 'How to deal with a leaking AC'),
+    '[ice]': ('ac-frozen.html', 'How to thaw a frozen AC'),
+    '[out]': ('outside-ac-unit-not-running.html', 'What to check when the outdoor unit won\'t run'),
+    '[comp]': ('ac-compressor-replacement-cost.html', 'Compressor replacement costs'),
+    '[hp]': ('heat-pump-repair.html', 'Heat pump repair guide'),
+    '[furn]': ('furnace-blowing-cold-air.html', 'More on furnaces that blow cold air'),
+    '[emerg]': ('emergency-ac-repair.html', 'When it\'s an emergency'),
+    '[rr]': ('repair-or-replace-ac.html', 'Repair or replace?'),
+    '[age]': ('hvac-serial-number-lookup.html', 'Look up your unit\'s age'),
+}
+
+
+def _local(c):
+    """Local sections for this city, or {} to fall back to the shared template."""
+    if c['key'] in _HAND:
+        return _HAND[c['key']]
+    d = _S.get(c['key']) or _N.get(c['key'])
+    if not d:
+        return {}
+    n = c['name']
+    num = {k: c[k] for k in ('jh', 'jl', 'wh', 'wl')}
+
+    def tx(s):
+        s = s.format(**num)
+        for k, (u, t) in _TOK.items():
+            s = s.replace(k, f'<a href="{u}">{t}</a>' + ('' if t.endswith('?') else '.'))
+        return s
+
+    def block(items):
+        return ''.join(f'<h3>{h}</h3><p>{tx(p)}</p>' for h, p in items)
+
+    gas = d['g'] or 'your gas company'
+    return {
+        'updated': ('2026-12-22', 'December 22, 2026'), 'title': d['t'], 'tldr': d['q'],
+        'climate_h': _pick(c, 'lh1', [f'What {n} weather does to your system', f'{n} homes, {n} weather', f'Heating and cooling a {n} home']),
+        'climate': ''.join(f'<p>{tx(p)}</p>' for p in d['w']),
+        'ac': block(d['ac']), 'heat': block(d['ht']),
+        'heat_h': _pick(c, 'lh2', [f'Heating repair in {n}', f'When the heat goes out in {n}', f'Common heating problems in {n}']),
+        'safety': _pick(c, 'lsafe', [
+            f'<strong>Smell gas?</strong> Get everyone out first. Then, from a safe distance, call 911 or {gas}. If a carbon monoxide alarm goes off, get out and call 911.',
+            f'<strong>If you smell gas</strong>, leave right away and don\'t touch any switches. Once you\'re well away, call 911 or {gas}. Do the same with 911 if a carbon monoxide alarm sounds.']),
+        'lfaqs': [(q, a.format(**num)) for q, a in d['f']],
+    }
 
 
 def _pick(c, salt, options):
@@ -275,6 +324,15 @@ def _companies_link(c):
             f'{k} HVAC companies in {c["name"]}</a>, with each company\'s address, services and license details.</p>')
 
 
+def _page_faqs(c, L):
+    if "faqs" in L:
+        return [(q, a.format(disp=c["phone_display"])) for q, a in L["faqs"]]
+    base = _faqs(c)
+    if "lfaqs" in L:
+        return L["lfaqs"] + [f for f in base if f[0].startswith(("How much", "Do HVAC"))]
+    return base
+
+
 def city_page(c, all_cities, article_shell, finder):
     n, st = c["name"], c["st"]
     lic = html.escape(c["licensing"])
@@ -318,10 +376,10 @@ def city_page(c, all_cities, article_shell, finder):
         f"<strong>Quick checks first:</strong> is the thermostat set right? Any tripped breakers? Is the filter clogged?{' Are the furnace vent pipes outside clear of snow?' if _heat_level(c) in ('severe', 'cold') else ''} See our <a href=\"ac-not-cooling.html\">troubleshooting checklist</a> for more.",
     ])
 
-    L = LOCAL.get(c["key"], {})
+    L = _local(c)
     if L:
         tldr = " " + L["tldr"].format(phone=phone)
-        near_me, areas, safety = "", L["areas"], L["safety"]
+        near_me, areas, safety = "", L.get("areas", areas), L["safety"]
     climate = L.get("climate") or f"<p>{_climate_para(c)}</p>\n<p>{c['note']}</p>"
     climate_h = L.get("climate_h") or f"{n}'s climate and your HVAC system"
     ac = L.get("ac", ac)
@@ -399,7 +457,7 @@ def city_page(c, all_cities, article_shell, finder):
             f"AC out in {n}? Call {c['phone_display']} for AC and furnace repair near you. See common local problems, 2026 prices and {c['state']} licensing rules.",
         ]),
         "h1": f"AC & furnace repair in {n}, {st}",
-        "faqs": [(q, a.format(disp=c["phone_display"])) for q, a in L["faqs"]] if L else _faqs(c),
+        "faqs": _page_faqs(c, L),
         "phone_display": c["phone_display"], "phone_tel": c["phone_tel"],
         "city": c, "tone": city_tone(c),
         "body": body,
