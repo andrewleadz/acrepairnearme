@@ -232,6 +232,25 @@ def sitemap():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
+def clean_urls():
+    """Give every page one public address, without .html.
+    Slugs keep .html in the source because they are also the file names. This rewrites
+    links, canonical tags, schema and the sitemap, and writes 301s from the .html addresses."""
+    import re
+    slugs = [p["slug"][:-5] for p in PAGES if p["slug"] != "404.html"]
+    names = "|".join(sorted(map(re.escape, slugs), key=len, reverse=True))
+    absolute = re.compile(re.escape(SITE["domain"]) + rf"/({names})\.html(?![\w.])")
+    relative = re.compile(rf"""(?<=["'])(?:\.\./|/)?({names})\.html(?=["'?#])""")
+    path = lambda m: "/" + ("" if m[1] == "index" else m[1])
+    for f in [*OUT.rglob("*.html"), OUT / "sitemap.xml"]:
+        t = f.read_text(encoding="utf-8")
+        t = absolute.sub(lambda m: SITE["domain"] + path(m), t)
+        f.write_text(relative.sub(path, t), encoding="utf-8")
+    # "!" forces the redirect even though the .html file exists
+    (OUT / "_redirects").write_text(
+        "".join(f"/{s}.html /{s} 301!\n" for s in slugs if s != "index"))
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -254,6 +273,7 @@ def main():
     for c in CITIES:
         (OUT / "lp" / f"ac-repair-{c['key']}.html").write_text(landing.city_lp(c, SITE, city_tone(c)), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['domain']}/sitemap.xml\n")
+    clean_urls()
     print("Built", len(PAGES), "pages into", OUT)
     ph = [c["name"] for c in CITIES if c["phone_is_placeholder"]]
     if ph:
