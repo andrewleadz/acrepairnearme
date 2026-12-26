@@ -142,7 +142,7 @@ def layout(page):
 <header class="site-header"><div class="wrap">
   <a class="logo" href="index.html"><svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="3" y="0" width="10" height="26" rx="5" fill="url(#lg)"/><circle cx="8" cy="27" r="7" fill="#2B6BFF"/></svg>AC Repair Near Me</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
-  <a class="btn btn-call head-call" href="tel:{ptel}" data-call="header">📞 {page.get("head_call_text", pdisp)}</a>
+  {('<a class="btn btn-call head-call head-247" href="tel:' + ptel + '" data-call="header"><span class="badge-247">24/7</span><span aria-hidden="true">📞</span> ' + pdisp + '</a>') if page.get("head_247") else ('<a class="btn btn-call head-call" href="tel:' + ptel + '" data-call="header">📞 ' + page.get("head_call_text", pdisp) + '</a>')}
 </div></header>
 <main id="main">
 {body}

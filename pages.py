@@ -42,6 +42,22 @@ def build_pages(SITE, article, finder, CITIES=()):
         '<text x="86" y="40">110°</text><text x="86" y="120">80°</text><text x="86" y="200">50°</text><text x="86" y="280">20°</text></g>'
         '<g stroke="#8E8BBE" stroke-width="2"><line x1="80" y1="36" x2="84" y2="36"/><line x1="80" y1="116" x2="84" y2="116"/>'
         '<line x1="80" y1="196" x2="84" y2="196"/><line x1="80" y1="276" x2="84" y2="276"/></g></svg>')
+    US_COORDS = {'phoenix': (33.45, -112.07), 'tucson': (32.22, -110.97), 'las-vegas': (36.17, -115.14), 'el-paso': (31.76, -106.49), 'albuquerque': (35.08, -106.65), 'houston': (29.76, -95.37), 'san-antonio': (29.42, -98.49), 'dallas': (32.78, -96.8), 'austin': (30.27, -97.74), 'miami': (25.76, -80.19), 'tampa': (27.95, -82.46), 'orlando': (28.54, -81.38), 'jacksonville': (30.33, -81.66), 'atlanta': (33.75, -84.39), 'new-orleans': (29.95, -90.07), 'memphis': (35.15, -90.05), 'nashville': (36.16, -86.78), 'oklahoma-city': (35.47, -97.52), 'tulsa': (36.15, -95.99), 'birmingham': (33.52, -86.8), 'charlotte': (35.23, -80.84), 'raleigh': (35.78, -78.64), 'richmond': (37.54, -77.44), 'virginia-beach': (36.85, -75.98), 'washington': (38.91, -77.04), 'baltimore': (39.29, -76.61), 'philadelphia': (39.95, -75.17), 'new-york': (40.71, -74.01), 'boston': (42.36, -71.06), 'providence': (41.82, -71.41), 'hartford': (41.76, -72.68), 'buffalo': (42.89, -78.88), 'rochester': (43.16, -77.61), 'pittsburgh': (40.44, -80.0), 'cleveland': (41.5, -81.69), 'columbus': (39.96, -83.0), 'cincinnati': (39.1, -84.51), 'detroit': (42.33, -83.05), 'chicago': (41.88, -87.63), 'milwaukee': (43.04, -87.91), 'minneapolis': (44.98, -93.27), 'indianapolis': (39.77, -86.16), 'louisville': (38.25, -85.76), 'st-louis': (38.63, -90.2), 'kansas-city': (39.1, -94.58), 'denver': (39.74, -104.99), 'salt-lake-city': (40.76, -111.89), 'sacramento': (38.58, -121.49), 'fresno': (36.74, -119.79), 'riverside': (33.95, -117.4)}
+    def _xy(key):
+        lat, lon = US_COORDS[key]
+        return (lon + 124.7) / 57.7 * 738 + 4, (49 - lat) / 24 * 388 + 10
+    LABEL = {"phoenix", "miami", "chicago", "new-york", "denver", "houston", "sacramento", "minneapolis", "atlanta", "dallas"}
+    def _dot(c):
+        x, y = _xy(c["key"])
+        left = c["key"] in ("houston",)
+        lab = (f'<text x="{x + (-11 if left else 11):.0f}" y="{y + 5:.0f}"' + (' text-anchor="end"' if left else '') + f'>{c["name"]}</text>') if c["key"] in LABEL else ""
+        return (f'<a href="{c["slug"]}" aria-label="{c["name"]}, {c["st"]}: average July high {c["jh"]}°F">'
+                f'<title>{c["name"]}, {c["st"]}: July high {c["jh"]}°F</title>'
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{temp_color(c["jh"])}"/>{lab}</a>')
+    usmap = ('<svg class="usmap" viewBox="0 0 760 410" role="group" aria-label="Map of the 50 cities we cover">'
+             + '<path class="land" d="M4 26L26 16L381 16L381 10L387 19L429 30L453 32L421 51L442 54L481 56L512 53L520 56L516 67L532 80L526 98L543 96L545 112L536 128L544 134L579 125L589 114L589 107L608 107L625 104L623 93L644 80L685 80L700 66L714 42L730 43L732 69L742 83L719 90L701 102L694 114L691 123L704 131L698 136L680 139L658 144L653 150L652 163L641 178L639 186L627 210L634 235L621 245L603 258L586 269L564 286L558 309L563 331L570 352L575 376L571 397L562 398L553 382L543 360L540 338L529 322L513 325L493 314L474 310L456 317L456 336L442 334L422 326L399 325L387 331L365 346L353 363L356 386L332 378L326 360L302 323L289 323L280 336L262 326L237 291L215 291L215 299L178 299L131 280L101 280L84 256L56 246L40 214L32 195L17 178L8 154L10 128L13 59Z"/><path class="lake" d="M479 133L489 133L497 115L494 99L504 80L512 67L499 65L486 70L479 83L475 104L475 120Z"/>' + "".join(_dot(c) for c in CITIES if c["key"] in US_COORDS) + '</svg>') if CITIES else ""
+    proof_html = '<div class="proof"><div class="wrap">\n  <h2>Why people call us first</h2>\n  <div class="proof-grid">\n    <div><span class="proof-big">24/7</span><p>Nights, weekends and holidays. A person picks up, not a contact form.</p></div>\n    <div><span class="proof-big">Same day</span><p>Visits are often available the day you call, especially if you call in the morning. <a href="ac-repair-cities.html">Find your city\'s line</a>.</p></div>\n    <div><span class="proof-big">$0</span><p>To call. Ask the diagnostic fee up front and whether it counts toward the repair.</p></div>\n    <div><span class="proof-big">Licensed</span><p>Independent, licensed HVAC pros. Ask for the license number on the phone; a good company gives it right away.</p></div>\n  </div>\n  <p class="proof-src">Our repair prices are checked against Angi, HomeAdvisor and This Old House, and city climate figures come from NOAA. <a href="about.html">How we research</a></p>\n  <!-- EDIT: paste real customer reviews here once you have them, then delete these comment markers. Never publish invented reviews.\n  <div class="reviews">\n    <figure class="review"><blockquote>"Quote from a real customer."</blockquote><figcaption>First name, City</figcaption></figure>\n    <figure class="review"><blockquote>"Quote from a real customer."</blockquote><figcaption>First name, City</figcaption></figure>\n    <figure class="review"><blockquote>"Quote from a real customer."</blockquote><figcaption>First name, City</figcaption></figure>\n  </div>\n  -->\n</div></div>'
+    hero_art = '<svg viewBox="0 0 320 360" width="320" height="360" role="img" aria-label="AC repair technician working on an outdoor unit" style="margin:0 auto;display:block;max-width:100%;height:auto"><ellipse cx="175" cy="326" rx="150" ry="10" fill="#2A2766"/><path d="M150 290 C130 290 130 300 130 322" fill="none" stroke="#FF7A2F" stroke-width="5" stroke-linecap="round"/><path d="M150 302 C138 302 140 310 140 322" fill="none" stroke="#FF7A2F" stroke-width="4" stroke-linecap="round"/><rect x="160" y="312" width="14" height="10" fill="#2A2766"/><rect x="276" y="312" width="14" height="10" fill="#2A2766"/><rect x="150" y="168" width="150" height="146" rx="8" fill="#2A2766"/><rect x="144" y="158" width="162" height="16" rx="5" fill="#3A3680"/><ellipse cx="225" cy="158" rx="52" ry="7" fill="#1C1A4A"/><g stroke="#8E8BBE" stroke-width="2" opacity=".55"><line x1="206" y1="190" x2="288" y2="190"/><line x1="206" y1="202" x2="288" y2="202"/><line x1="206" y1="214" x2="288" y2="214"/><line x1="206" y1="226" x2="288" y2="226"/><line x1="206" y1="238" x2="288" y2="238"/><line x1="206" y1="250" x2="288" y2="250"/><line x1="206" y1="262" x2="288" y2="262"/><line x1="206" y1="274" x2="288" y2="274"/><line x1="206" y1="286" x2="288" y2="286"/><line x1="206" y1="298" x2="288" y2="298"/></g><rect x="160" y="186" width="36" height="70" rx="4" fill="#34307A" stroke="#8E8BBE" stroke-width="1.5"/><circle cx="166" cy="192" r="2" fill="#8E8BBE"/><circle cx="190" cy="250" r="2" fill="#8E8BBE"/><path d="M88 216 L80 314" stroke="#4A46A0" stroke-width="18" stroke-linecap="round"/><path d="M104 216 L118 314" stroke="#4A46A0" stroke-width="18" stroke-linecap="round"/><ellipse cx="84" cy="320" rx="14" ry="6" fill="#8E8BBE"/><ellipse cx="124" cy="320" rx="14" ry="6" fill="#8E8BBE"/><path d="M78 134 Q95 126 112 134 L118 218 L74 218 Z" fill="#2B6BFF"/><rect x="72" y="208" width="48" height="9" rx="2" fill="#FFD23F"/><rect x="76" y="217" width="10" height="14" rx="2" fill="#FFD23F"/><path d="M86 142 L80 190" stroke="#2B6BFF" stroke-width="12" stroke-linecap="round"/><circle cx="80" cy="196" r="6" fill="#F2B48C"/><circle cx="80" cy="206" r="10" fill="#fff" stroke="#1C1A4A" stroke-width="2"/><path d="M80 206 L85 201" stroke="#F0352B" stroke-width="2" stroke-linecap="round"/><path d="M108 142 L136 176 L156 200" fill="none" stroke="#2B6BFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158" cy="202" r="6" fill="#F2B48C"/><path d="M160 198 L176 212" stroke="#FFD23F" stroke-width="4" stroke-linecap="round"/><path d="M176 212 L184 219" stroke="#8E8BBE" stroke-width="2" stroke-linecap="round"/><rect x="89" y="120" width="12" height="12" fill="#F2B48C"/><circle cx="96" cy="108" r="17" fill="#F2B48C"/><circle cx="105" cy="106" r="1.8" fill="#1C1A4A"/><path d="M79 104 Q80 87 96 87 Q112 87 113 102 Z" fill="#F0352B"/><path d="M108 100 L126 103 L108 105 Z" fill="#F0352B"/></svg>'
     city_grid = "".join(
         f'<div><h3>{r}</h3><ul>' + "".join(f'<li><a href="{c["slug"]}">{c["name"]}, {c["st"]}</a></li>' for c in cs) + '</ul></div>'
         for r, cs in regions.items())
@@ -67,6 +83,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "description": "Need AC repair near you? Find licensed local HVAC technicians, see 2026 repair costs, try a 5-minute safety checklist, and learn how to avoid overpaying.",
         "h1": "AC Repair Near Me",
         "faqs": home_faqs,
+        "head_247": True,
         "body": f"""
 <section class="hero"><div class="wrap">
   <div>
@@ -75,10 +92,10 @@ def build_pages(SITE, article, finder, CITIES=()):
     {finder("a")}
   </div>
   <div class="hero-side">
-    {hero_thermo}
+    {hero_art}
   </div>
 </div>
-{strip_html}
+{proof_html}
 </section>
 
 <section class="section"><div class="wrap">
@@ -97,7 +114,8 @@ def build_pages(SITE, article, finder, CITIES=()):
 
 <section class="section alt"><div class="wrap">
   <h2>AC &amp; furnace repair by city</h2>
-  <p class="sub">Local guides for 50 U.S. metros where air conditioners and furnaces work hardest, each with a direct line to a technician in that area.</p>
+  <p class="sub">Local guides for 50 U.S. metros where air conditioners and furnaces work hardest, each with a direct line to a technician in that area. Tap a city to open its guide; dot color shows the average July high.</p>
+  {usmap}
   <div class="region-grid">{city_grid}</div>
   <p><a href="ac-repair-cities.html">See all 50 cities with their climate data</a></p>
 </div></section>
