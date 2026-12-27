@@ -584,6 +584,7 @@ def build_pages(SITE, article, finder, CITIES=()):
 <h1>Privacy policy</h1>
 <p>Last updated {SITE["updated_human"]}.</p>
 <p>This site doesn't ask you to create an account or collect form data. When you tap a call button, your phone places a call to the number shown. That call may be answered by or forwarded to an independent HVAC service provider, and call details (such as your phone number, time and duration) may be recorded by our call-tracking provider and shared with that provider so they can help you.</p>
+<p>Our page footer shows Google's "Add to favorites" button, which loads a small script from Google (news.google.com) so you can add this site to your preferred sources in Google Search. Google may receive standard technical information, such as your IP address and browser details, when the button loads. Google's own <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a> covers how it uses that information.</p>
 <p><!-- EDIT: list any analytics, advertising or lead-form tools you add (e.g. Google Analytics), what they collect, and how visitors can opt out. Have this reviewed for your situation. --></p>
 <p>Questions: hello@acrepairnearme.com</p>
 </article>""",

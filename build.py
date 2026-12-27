@@ -137,6 +137,7 @@ def layout(page):
 <script type="application/ld+json">
 {schema}
 </script>
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body style="--tone:{page.get("tone", "var(--mild)")}">
 <a class="skip" href="#main">Skip to content</a>
@@ -166,6 +167,8 @@ def layout(page):
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="sitemap.xml">Sitemap</a></li></ul></div>
   </div>
+  <div class="foot-fav"><p>Want to see more of our guides when you search on Google?</p><div google-favorites-btn data-theme="dark" data-lang="en"></div>
+  <noscript><a href="https://www.google.com/preferences/favorites?q=acrepairnearme.com" rel="noopener" target="_blank">Add AC Repair Near Me to your Google favorites</a></noscript></div>
   <p class="fine">AC Repair Near Me is an independent information site, not an HVAC contractor. Prices shown are national ranges from published cost surveys and will vary in your area. Calls to the number on this site are answered by or forwarded to independent, licensed HVAC service providers in your area; we may be paid for referrals. Always use a licensed, insured technician for electrical and refrigerant work. Last updated {SITE["updated_human"]}.</p>
 </div></footer>
 <a class="sticky-call" href="tel:{ptel}" data-call="sticky">📞 {page.get("sticky_text", "Call " + pdisp)}</a>

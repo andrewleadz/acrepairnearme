@@ -280,3 +280,8 @@ details[open] summary{margin-bottom:6px}
 .diy-back{font-weight:700}
 .checklist.no li:before{background:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 22%,transparent)}
 @media(max-width:720px){.diy-meta{grid-template-columns:1fr}}
+
+/* Google "Add to favorites" (preferred sources) button */
+.foot-fav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #34316A;margin-top:26px;padding-top:20px}
+.foot-fav p{margin:0;color:#D6D4F0;font-size:15px}
+.foot-fav noscript a{color:#fff}
