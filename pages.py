@@ -108,6 +108,7 @@ def build_pages(SITE, article, finder, CITIES=()):
     <a class="topic cool" href="ac-repair-cost.html"><h3>How much will this cost?</h3><p>2026 prices for capacitors, refrigerant, motors, coils and compressors.</p></a>
     <a class="topic" href="how-to-choose-an-ac-repair-company.html"><h3>Who should I call?</h3><p>How to vet an HVAC company in 10 minutes, plus red flags to avoid.</p></a>
     <a class="topic" href="repair-or-replace-ac.html"><h3>Repair or replace?</h3><p>Use the $5,000 rule and a few other checks to decide.</p></a>
+    <a class="topic" href="diy-ac-furnace-repair.html"><h3>Can I fix it myself?</h3><p>Filters, drain lines, flame sensors and resets you can safely do in under an hour.</p></a>
     <a class="topic" href="hvac-serial-number-lookup.html"><h3>How old is my AC?</h3><p>Type in the serial number from the label and see the year it was made.</p></a>
   </div>
 </div></section>

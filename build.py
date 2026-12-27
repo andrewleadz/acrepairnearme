@@ -32,6 +32,7 @@ GUIDES = [
     ("emergency-ac-repair.html", "Emergency AC repair"),
     ("how-to-choose-an-ac-repair-company.html", "Choosing a pro"),
     ("repair-or-replace-ac.html", "Repair or replace"),
+    ("diy-ac-furnace-repair.html", "DIY repair guides"),
     ("hvac-serial-number-lookup.html", "AC serial number lookup"),
     ("where-ac-works-hardest.html", "Where ACs work hardest"),
     ("ac-repair-cities.html", "All 50 cities"),
@@ -209,6 +210,14 @@ for _g in _ng.GUIDES:
     PAGES.append({"slug": _g["slug"], "article": True, "crumb": _g["crumb"], "tone": _g["tone"],
                   "title": _g["title"], "description": _g["description"], "h1": _g["h1"], "faqs": _g["faqs"],
                   "body": article(_g["crumb"], _g["h1"], _g["tldr"], _g["content"])})
+import diyguides as _diy  # noqa: E402
+for _g in _diy.GUIDES + [_diy.HUB_PAGE]:
+    PAGES.append({"slug": _g["slug"], "article": True, "crumb": _g["crumb"], "tone": _g["tone"],
+                  "title": _g["title"], "description": _g["description"], "h1": _g["h1"], "faqs": _g["faqs"],
+                  "body": article(_g["crumb"], _g["h1"], _g["tldr"], _g["content"],
+                                  cta_text="Tried the safe fixes and it still isn't right? Call to reach a licensed HVAC technician near you.").replace(
+                                      "Updated " + SITE["updated_human"], "Updated December 26, 2026", 1),
+                  "updated": ("2026-12-26", "December 26, 2026")})
 import company_profiles as _cp  # noqa: E402
 PAGES += _cp.build(CITIES, SITE)
 from study import study_page  # noqa: E402
