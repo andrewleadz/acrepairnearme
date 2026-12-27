@@ -142,7 +142,7 @@ def layout(page):
 <body style="--tone:{page.get("tone", "var(--mild)")}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html"><svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="3" y="0" width="10" height="26" rx="5" fill="url(#lg)"/><circle cx="8" cy="27" r="7" fill="#2B6BFF"/></svg>AC Repair Near Me</a>
+  <a class="logo" aria-label="AC Repair Near Me, home" href="index.html"><svg class="logo-roof" width="46" height="27" viewBox="0 0 140 80" aria-hidden="true"><defs><linearGradient id="lgRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="97" y="6" width="14" height="44" rx="7" fill="#F0352B"/><rect x="102" y="12" width="4" height="22" rx="2" fill="#FFFFFF"/><path d="M12 70 L70 18 L128 70" fill="none" stroke="url(#lgRoof)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-words"><span class="logo-name">AC Repair</span><span class="logo-sub">NEAR ME</span></span></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
   {('<a class="btn btn-call head-call head-247" href="tel:' + ptel + '" data-call="header"><span class="badge-247">24/7</span><span aria-hidden="true">📞</span> ' + pdisp + '</a>') if page.get("head_247") else ('<a class="btn btn-call head-call" href="tel:' + ptel + '" data-call="header">📞 ' + page.get("head_call_text", pdisp) + '</a>')}
 </div></header>
@@ -277,8 +277,9 @@ def main():
     shutil.copy(SRC / "decoder.js", OUT / "decoder.js")
     (OUT / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1C1A4A"/>'
-        '<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs>'
-        '<rect x="26" y="8" width="12" height="34" rx="6" fill="url(#g)"/><circle cx="32" cy="45" r="10" fill="#2B6BFF"/></svg>')
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs>'
+        '<rect x="41" y="12" width="8" height="22" rx="4" fill="#F0352B"/>'
+        '<path d="M12 44 L32 25 L52 44" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     (OUT / "sitemap.xml").write_text(sitemap())
     # paid landing pages (noindex, not in sitemap)
     import landing

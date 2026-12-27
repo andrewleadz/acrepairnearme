@@ -285,3 +285,11 @@ details[open] summary{margin-bottom:6px}
 .foot-fav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #34316A;margin-top:26px;padding-top:20px}
 .foot-fav p{margin:0;color:#D6D4F0;font-size:15px}
 .foot-fav noscript a{color:#fff}
+
+/* Roofline logo */
+.logo{gap:10px}
+.logo-roof{display:block;flex:none}
+.logo-words{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-size:25px;font-weight:900;font-stretch:78%;letter-spacing:-.2px;color:#fff}
+.logo-sub{font-size:10.5px;font-weight:800;font-stretch:100%;letter-spacing:4px;color:#FFD23F;margin-top:3px}
+@media(max-width:480px){.logo-roof{width:38px;height:22px}.logo-name{font-size:21px}.logo-sub{font-size:9px;letter-spacing:3px}}

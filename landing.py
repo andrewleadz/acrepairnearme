@@ -42,7 +42,7 @@ def _page(title, desc, h1, lead, disp, tel, tone, extra, canonical_url, ga_place
 </head>
 <body style="--tone:{tone}">
 <header class="lp-top"><div class="wrap">
-  <a class="logo" href="{base}index.html"><svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="3" y="0" width="10" height="26" rx="5" fill="url(#lg)"/><circle cx="8" cy="27" r="7" fill="#2B6BFF"/></svg>AC Repair Near Me</a>
+  <a class="logo" aria-label="AC Repair Near Me, home" href="{base}index.html"><svg class="logo-roof" width="46" height="27" viewBox="0 0 140 80" aria-hidden="true"><defs><linearGradient id="lgRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B6BFF"/><stop offset=".5" stop-color="#8A5CF6"/><stop offset="1" stop-color="#F0352B"/></linearGradient></defs><rect x="97" y="6" width="14" height="44" rx="7" fill="#F0352B"/><rect x="102" y="12" width="4" height="22" rx="2" fill="#FFFFFF"/><path d="M12 70 L70 18 L128 70" fill="none" stroke="url(#lgRoof)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-words"><span class="logo-name">AC Repair</span><span class="logo-sub">NEAR ME</span></span></a>
   <a class="btn btn-call head-call" href="tel:{tel}" data-call="lp-header">📞 {disp}</a>
 </div></header>
 <main>
