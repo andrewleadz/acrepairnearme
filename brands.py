@@ -67,7 +67,7 @@ def _tldr(b):
     d = [r for r in b["fmt_rows"] if any(w in r[1] for w in ("Year", "Week", "Month"))][:2]
     pos = lambda r: ("digit " if "-" not in r[0] else "digits ") + r[0]
     what = lambda r: r[1].split(" (")[0].lower().replace(" made", "").replace("month letter", "a letter for the month")
-    return (f" On most {b['name']} units, the build date is in the serial number: {what(d[0])} in {pos(d[0])}, "
+    return (f" You can read the build date right off the serial number on most {b['name']} units: {what(d[0])} in {pos(d[0])}, "
             f"then {what(d[1])} in {pos(d[1])}. Example: <strong>{b['example']}</strong> = {b['example_out']}.")
 
 

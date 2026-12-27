@@ -124,17 +124,17 @@ def build_pages(SITE, article, finder, CITIES=()):
 <section class="section"><div class="wrap prose">
   <h2>How to get AC repair near you, step by step</h2>
   <ol class="steps">
-    <li><strong>Rule out the easy fixes.</strong> Check the thermostat, breakers, air filter and outdoor unit. Our <a href="ac-not-cooling.html">no-cooling checklist</a> takes about five minutes and is safe for anyone.</li>
-    <li><strong>Call a local pro.</strong> Tap the call button to reach an AC repair technician near you. Local companies usually arrive faster and stand behind their work.</li>
-    <li><strong>Know what to look for.</strong> Look for a steady stream of recent reviews, a current state contractor license, and proof of insurance. See <a href="how-to-choose-an-ac-repair-company.html">how to choose an AC repair company</a>.</li>
-    <li><strong>Ask four questions on the phone.</strong> What is the diagnostic fee? Is it credited toward the repair? Do you charge flat-rate or hourly? When is your first opening?</li>
-    <li><strong>Get the diagnosis and price in writing</strong> before work starts. For anything over about $1,000, it's reasonable to get a second opinion.</li>
+    <li>Rule out the easy stuff. Look at the thermostat, the breakers and the air filter, and walk out to the outdoor unit. Our <a href="ac-not-cooling.html">no-cooling checklist</a> takes about five minutes and is safe for anyone.</li>
+    <li>If that doesn't fix it, call. The button on this page connects you with an AC repair technician near you. Local companies usually arrive faster and stand behind their work.</li>
+    <li>Whoever you hire, you want a steady stream of recent reviews, a current state contractor license, and proof of insurance. See <a href="how-to-choose-an-ac-repair-company.html">how to choose an AC repair company</a>.</li>
+    <li>On the phone, ask four things. What's the diagnostic fee? Is it credited toward the repair? Do you charge flat-rate or hourly? When is your first opening?</li>
+    <li>Get the diagnosis and the price in writing before any work starts. For anything over about $1,000, it's reasonable to get a second opinion.</li>
   </ol>
 </div></section>
 
 <section class="section"><div class="wrap prose">
   <h2>Typical AC repair costs at a glance</h2>
-  <p>Most homeowners pay somewhere between about $150 and $650 for a common repair. The part that failed makes the biggest difference:</p>
+  <p>A typical repair runs somewhere around $150 to $650. What actually broke matters more than anything else:</p>
   <div class="table-scroll"><table>
     <tr><th>Repair</th><th>Typical range</th></tr>
     <tr><td>Service call / diagnostic</td><td>$75 to $200</td></tr>
@@ -161,8 +161,8 @@ def build_pages(SITE, article, finder, CITIES=()):
   <div class="warn"><strong>A word on safety:</strong> air conditioners run on high-voltage power, and the capacitor inside the outdoor unit can hold a dangerous charge even with the power off. Leave anything behind a panel, plus all refrigerant work, to a licensed technician.</div>
 
   <h2>Why "near me" matters for AC repair</h2>
-  <p>A nearby company can usually get to you the same or next day, knows the equipment common in local homes, and has a reputation in your community to protect. Local technicians also understand your climate: a system in Phoenix works far harder than one in Portland, and that affects which parts wear out first.</p>
-  <p>Still, the closest company isn't automatically the best one. If a shop 20 minutes farther out has better reviews and clearer pricing, it's usually worth the wait.</p>
+  <p>A company down the road can usually be at your door today or tomorrow. They've worked on the same kinds of systems your neighbors have, and they can't afford a bad name in a town where word gets around. They also know the local climate: a system in Phoenix works far harder than one in Portland, and that affects which parts wear out first.</p>
+  <p>That said, closest isn't always best. If a shop 20 minutes further out has better reviews and straighter answers on price, the extra drive is usually worth it.</p>
 
   <!--FAQ-->
 </div></section>
@@ -190,7 +190,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "How much does AC repair cost in 2026?",
         "faqs": cost_faqs,
         "body": article("AC Repair Cost", "How much does AC repair cost in 2026?",
-            "Most central air conditioner repairs cost between about <strong>$150 and $650</strong>, and national averages in recent cost surveys sit around <strong>$350 to $430</strong>. Simple fixes like a capacitor are often under $300; a compressor or coil can cost $1,000 to $3,000 or more.",
+            "Figure on <strong>$150 to $650</strong> for most central AC repairs. The big cost surveys put the national average somewhere around <strong>$350 to $430</strong>. A capacitor swap often comes in under $300. A compressor or coil is the bad news end of the scale, at $1,000 to $3,000 or more.",
             """
 <nav class="toc" aria-label="Contents"><strong>On this page</strong><ol>
 <li><a href="#by-repair">Cost by type of repair</a></li>
@@ -229,7 +229,7 @@ def build_pages(SITE, article, finder, CITIES=()):
 
 <h2 id="factors">What raises or lowers the price</h2>
 <h3>The part that failed</h3>
-<p>This is the biggest factor by far. A capacitor costs a few dollars wholesale; a compressor can cost over a thousand before labor.</p>
+<p>Nothing moves the price more. A capacitor costs a tech a few dollars. A compressor can be over a thousand before anyone picks up a wrench.</p>
 <h3>When you call</h3>
 <p>Nights, weekends, holidays and peak heat waves often carry an after-hours or emergency premium. If your home is safe, booking the next regular appointment can save a meaningful amount.</p>
 <h3>Where you live</h3>
@@ -286,19 +286,19 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "AC running but not cooling? Try these 8 checks first",
         "faqs": nc_faqs,
         "body": article("AC Not Cooling", "AC running but not cooling? Try these 8 checks first",
-            "Check the thermostat, breakers, air filter and outdoor unit first; together they explain a large share of no-cooling calls. If the outdoor fan won't spin, you see ice, or you smell burning, stop and call a licensed technician.",
+            "Start with the boring stuff: thermostat, breakers, filter, outdoor unit. A lot of no-cooling calls end right there. If the fan on the outdoor unit won't spin, there's ice on the lines, or something smells burnt, stop and call a licensed tech.",
             """
 <div class="warn"><strong>Stay safe.</strong> Don't open electrical panels on the indoor or outdoor unit. The capacitor can store a dangerous charge even when the power is off. Everything below is safe for a homeowner to do.</div>
 
 <ol class="steps">
-<li><strong>Check the thermostat.</strong> Make sure it's set to <em>Cool</em> (not Fan or Heat), the set temperature is a few degrees below the room temperature, and the fan is on <em>Auto</em>. Replace the batteries if the screen is blank or dim.</li>
-<li><strong>Check the breakers.</strong> Your AC usually has two: one for the indoor air handler or furnace and a double breaker for the outdoor unit. If one has tripped, reset it once. If it trips again, leave it off and call a pro.</li>
-<li><strong>Check the outdoor disconnect.</strong> Near the outdoor unit there's a small box with a pull-out block or switch. Make sure it's fully seated or switched on.</li>
-<li><strong>Replace the air filter.</strong> A clogged filter chokes airflow, which reduces cooling and can freeze the indoor coil. If you can't see light through it, replace it.</li>
-<li><strong>Look at the outdoor unit.</strong> Is the fan on top spinning when the AC runs? Clear away leaves, grass and anything within about two feet. If the unit hums but the fan doesn't turn, switch it off. That's often a failed capacitor or motor.</li>
-<li><strong>Check for ice.</strong> Frost on the copper lines or indoor coil means the system is struggling. Set the thermostat to Off and the fan to On for a few hours to thaw it, then try again with a fresh filter.</li>
-<li><strong>Check the condensate drain.</strong> Many systems have a float switch that shuts the AC off if the drain backs up. If there's water in the drain pan, the line may be clogged.</li>
-<li><strong>Open vents and doors.</strong> Closing too many supply vents or blocking return grilles reduces airflow and cooling.</li>
+<li>Start at the thermostat. Make sure it's set to <em>Cool</em> (not Fan or Heat), the set temperature is a few degrees below the room temperature, and the fan is on <em>Auto</em>. Replace the batteries if the screen is blank or dim.</li>
+<li>Next, the breakers. Your AC usually has two: one for the indoor air handler or furnace and a double breaker for the outdoor unit. If one has tripped, reset it once. If it trips again, leave it off and call a pro.</li>
+<li>Then the outdoor disconnect. Near the outdoor unit there's a small box with a pull-out block or switch. Make sure it's fully seated or switched on.</li>
+<li>Pull the air filter. A clogged one chokes airflow, which reduces cooling and can freeze the indoor coil. If you can't see light through it, replace it.</li>
+<li>Go look at the outdoor unit. Is the fan on top spinning when the AC runs? Clear away leaves, grass and anything within about two feet. If the unit hums but the fan doesn't turn, switch it off. That's often a failed capacitor or motor.</li>
+<li>Look for ice. Frost on the copper lines or indoor coil means the system is struggling. Set the thermostat to Off and the fan to On for a few hours to thaw it, then try again with a fresh filter.</li>
+<li>Check the drain. Many systems have a float switch that shuts the AC off if the drain backs up. If there's water in the drain pan, the line may be clogged.</li>
+<li>Open up the vents. Closing too many supply vents or blocking return grilles reduces airflow and cooling.</li>
 </ol>
 
 <p>In humid cities, clogged drains and frozen coils cause a big share of no-cooling calls. See local tips for <a href="ac-repair-houston-tx.html">Houston</a>, <a href="ac-repair-new-orleans-la.html">New Orleans</a>, <a href="ac-repair-miami-fl.html">Miami</a> and <a href="ac-repair-tampa-fl.html">Tampa</a>.</p>
@@ -344,7 +344,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "Emergency AC repair: what to do right now",
         "faqs": em_faqs,
         "body": article("Emergency AC Repair", "Emergency AC repair: what to do right now",
-            "If you smell burning or see sparks, turn the system off at the thermostat and breaker. If the house is getting dangerously hot, especially for vulnerable people, get them somewhere cool first, then call a 24-hour HVAC company. For a medical emergency, call 911.",
+            "Smell burning or see sparks? Shut the system off at the thermostat and the breaker. If the house is getting dangerously hot, get kids, older relatives and anyone with health problems somewhere cool first. Then find a 24-hour HVAC company. If someone is showing signs of heat illness, call 911.",
             """
 <h2>Is it a true emergency?</h2>
 <p>Call for same-day or after-hours service if any of these apply:</p>
@@ -402,7 +402,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "How to choose an AC repair company you can trust",
         "faqs": ch_faqs,
         "body": article("Choosing an AC Repair Company", "How to choose an AC repair company you can trust",
-            "Shortlist three local companies with steady recent reviews, verify their license and insurance, ask about the diagnostic fee and pricing method on the phone, and approve work only from a written estimate.",
+            "Pick three local companies with plenty of recent reviews. Check that each one is licensed and insured. On the phone, ask what the diagnostic fee is and how they price the work. Then don't okay anything until you have a written estimate.",
             """
 <h2>The 10-minute vetting checklist</h2>
 <ul class="checklist">
@@ -455,7 +455,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "Should you repair or replace your AC?",
         "faqs": rr_faqs,
         "body": article("Repair or Replace", "Should you repair or replace your AC?",
-            "Multiply the system's age by the repair quote. Over <strong>$5,000</strong>? Replacement usually wins. Also lean toward replacing if the unit is 12 to 15+ years old, uses R-22 refrigerant, or needs a compressor or coil.",
+            "Take the age of the system and multiply it by the repair quote. If you land over <strong>$5,000</strong>, replacing usually makes more sense. Same goes if the unit is 12 to 15 years old or older, runs on R-22, or needs a new compressor or coil.",
             """
 <h2>The $5,000 rule</h2>
 <p><strong>Age of system (years) × repair cost = your number.</strong></p>
@@ -506,7 +506,7 @@ def build_pages(SITE, article, finder, CITIES=()):
         "h1": "Furnace repair: what's wrong and what it costs",
         "faqs": fu_faqs,
         "body": article("Furnace Repair", "Furnace repair: what's wrong and what it costs",
-            "Most furnace repairs cost about <strong>$125 to $500</strong>. Before you call, check the thermostat, breaker or furnace switch, filter and vent pipes. If you smell gas or your CO alarm sounds, leave the house and call for help from outside.",
+            "Most furnace repairs land around <strong>$125 to $500</strong>. Before you call anyone, check the thermostat, the breaker and furnace switch, the filter and the vent pipes outside. If you smell gas or the CO alarm goes off, get out of the house first and call from outside.",
             """
 <div class="warn"><strong>Gas or carbon monoxide?</strong> If you smell gas (rotten eggs), don't flip switches. Leave the house and call your gas utility or 911 from outside. If your CO alarm sounds, get everyone outside and call 911.</div>
 

@@ -18,7 +18,7 @@ GUIDES.append(dict(
     title="AC Frozen? Why There's Ice on Your AC Lines and How to Thaw It",
     description="Ice on your AC lines or indoor coil? Here's how to thaw a frozen air conditioner safely, the 5 most common causes, and when you need a technician.",
     h1="AC frozen? How to thaw it and stop it happening again",
-    tldr=" Turn cooling off, set the fan to On, and let the ice melt for 2 to 4 hours. Replace the air filter, open every vent, then try again. If it freezes a second time, the likely cause is a refrigerant leak or a blower problem, and you need a technician.",
+    tldr=" Switch cooling off, set the fan to On, and let the ice melt. That usually takes 2 to 4 hours. While you wait, put in a fresh filter and open every vent. If it ices up again after that, you're probably looking at a refrigerant leak or a blower problem, and that needs a tech.",
     faqs=[
         ("How long does it take a frozen AC to thaw?", "Usually 2 to 4 hours with the cooling off and the fan running. Heavy ice can take most of a day. Running the fan speeds it up by moving warm house air over the coil."),
         ("Can I run my AC if it's frozen?", "No. Running a frozen system can push liquid refrigerant back to the compressor and damage it. Turn cooling off until the ice is completely gone."),
@@ -28,18 +28,18 @@ GUIDES.append(dict(
     content="""
 <h2>How to thaw a frozen AC</h2>
 <ol class="steps">
-<li><strong>Turn cooling off</strong> at the thermostat. Leave the system power on.</li>
-<li><strong>Set the fan to On</strong> (not Auto). Moving warm air over the coil melts the ice faster.</li>
-<li><strong>Put towels down</strong> around the indoor unit. A lot of water comes off as the ice melts, and the drain pan can overflow.</li>
-<li><strong>Replace the air filter.</strong> A clogged filter is the most common cause of icing.</li>
-<li><strong>Open every supply vent</strong> and clear anything blocking the return grilles.</li>
-<li><strong>Wait until all the ice is gone</strong>, usually 2 to 4 hours, then switch back to cooling and watch it for an hour.</li>
+<li>Turn cooling off at the thermostat. Leave the system power on.</li>
+<li>Set the fan to On (not Auto). Moving warm air over the coil melts the ice faster.</li>
+<li>Put towels down around the indoor unit. A lot of water comes off as the ice melts, and the drain pan can overflow.</li>
+<li>Replace the air filter. A clogged filter is the most common cause of icing.</li>
+<li>Open every supply vent and clear anything blocking the return grilles.</li>
+<li>Wait until every bit of ice is gone, usually 2 to 4 hours, then switch back to cooling and watch it for an hour.</li>
 </ol>
 
 <h2>Why ACs freeze</h2>
 <p>An evaporator coil runs cold by design, but warm air flowing across it keeps it above freezing. When too little air reaches the coil, or the refrigerant pressure drops too low, the coil gets colder than 32°F and the moisture in the air turns to ice. The ice blocks even more airflow, so it spreads.</p>
 <h3>1. Dirty air filter</h3>
-<p>By far the most common cause, and the cheapest to fix. If you can't see light through the filter, replace it.</p>
+<p>This is the one to check first, and it's the cheapest fix too. Hold the filter up to a light. If you can't see through it, it's done.</p>
 <h3>2. Closed vents or blocked returns</h3>
 <p>Closing vents in unused rooms seems like it saves energy, but it starves the coil of air. Furniture or rugs over return grilles do the same.</p>
 <h3>3. Low refrigerant from a leak</h3>
@@ -67,7 +67,7 @@ GUIDES.append(dict(
     title="AC Leaking Water Inside? Causes and Fixes for a Leaking AC Unit",
     description="Water leaking from your indoor AC unit? Most leaks come from a clogged condensate drain. Here's how to find the cause, clear the drain line, and what repairs cost.",
     h1="AC leaking water inside? Here's what's causing it",
-    tldr=" Most indoor AC leaks come from a clogged condensate drain line, which backs water up until the pan overflows. Turn the system off, dry the area, and clear the line from its outdoor end. If the pan is cracked or the condensate pump has failed, you'll need a technician.",
+    tldr=" Nine times out of ten, a leaking indoor unit means the drain line is clogged and the pan overflowed. Turn the system off, mop up, and clear the line from the end outside. A cracked pan or a dead condensate pump is a job for a tech.",
     faqs=[
         ("Is it normal for my AC to drip water?", "Yes, outside. On a humid day, a working AC can drain several gallons through its condensate line, usually out near the foundation. Water dripping inside the house is not normal."),
         ("Can I keep running my AC if it's leaking?", "Turn it off until you find the cause. Leaking water can damage ceilings and floors, grow mold, and reach electrical parts. Many systems have a float switch that shuts the AC off automatically when the pan fills."),
@@ -77,16 +77,16 @@ GUIDES.append(dict(
     content="""
 <h2>First, stop the damage</h2>
 <ol class="steps">
-<li><strong>Turn the AC off</strong> at the thermostat. If water is near any wiring, also switch off the breaker for the indoor unit.</li>
-<li><strong>Soak up the water</strong> and move anything that could get damaged.</li>
-<li><strong>Check the drain pan</strong> under the indoor coil. If it's full, use a wet/dry vac or towels to empty it.</li>
+<li>Turn the AC off at the thermostat. If water is near any wiring, also switch off the breaker for the indoor unit.</li>
+<li>Soak up the water and move anything that could get damaged.</li>
+<li>Check the drain pan under the indoor coil. If it's full, use a wet/dry vac or towels to empty it.</li>
 </ol>
 
 <h2>Common causes</h2>
 <h3>1. Clogged condensate drain line (most common)</h3>
 <p>Your AC pulls moisture out of the air, and that water drains through a PVC line. Over time, algae and sludge clog it. Water backs up, the pan overflows, and you get a leak.</p>
-<p><strong>The fix:</strong> find where the line exits outside, usually a small pipe near the outdoor unit or foundation. Seal a wet/dry vac hose over the end and run it for a minute or two to pull out the clog. If there's an access port (a capped "T" on the line near the indoor unit), flushing it afterward helps.</p>
-<p>Muggy cities see this most. Here's what to watch for with <a href="ac-repair-raleigh-nc.html">AC repair in Raleigh</a>, where many air handlers sit in the attic.</p>
+<p>To clear it, find where the line comes out outside, usually a small pipe near the outdoor unit or foundation. Seal a wet/dry vac hose over the end and run it for a minute or two to pull out the clog. If there's an access port (a capped "T" on the line near the indoor unit), flushing it afterward helps.</p>
+<p>It's a bigger deal in muggy places. In Raleigh, for example, a lot of air handlers sit in the attic, so a clog shows up as a ceiling stain. More in our notes on <a href="ac-repair-raleigh-nc.html">AC repair in Raleigh</a>.</p>
 <h3>2. Frozen coil melting</h3>
 <p>If your AC iced up, the melting ice can overwhelm the pan. Fix the icing first: see <a href="ac-frozen.html">AC frozen</a>.</p>
 <h3>3. Cracked or rusted drain pan</h3>
@@ -123,7 +123,7 @@ GUIDES.append(dict(
     title="Outside AC Unit Not Running but Inside Is? 7 Causes and Fixes",
     description="Indoor fan blowing but the outdoor AC unit won't turn on? Check these safe fixes first, then learn the likely failed part (capacitor, contactor, fan motor) and what it costs.",
     h1="Outside AC unit not running? Start with these checks",
-    tldr=" If the indoor fan runs but the outdoor unit is silent, check the thermostat, the outdoor breaker and the disconnect box first. If the unit hums but the fan won't spin, turn it off: that's usually a failed capacitor, a $80 to $400 repair.",
+    tldr=" Air blowing inside but nothing happening outside? Check the thermostat, the outdoor breaker and the gray disconnect box by the unit. If the outdoor unit hums and the fan just sits there, turn it off. That's usually a dead capacitor, which runs about $80 to $400 to replace.",
     faqs=[
         ("Why is my outside AC unit humming but not running?", "A hum with no fan movement usually means the motor is getting power but can't start, most often because the capacitor has failed. Turn the system off so the compressor doesn't overheat, and call a technician."),
         ("Can I push the fan blades to start my AC?", "Don't. It's an old trick, but it means reaching into a unit that's powered and can start suddenly. It also only hides the real problem, which is usually a failing capacitor."),
@@ -132,11 +132,11 @@ GUIDES.append(dict(
     content="""
 <h2>Safe checks first</h2>
 <ol class="steps">
-<li><strong>Thermostat:</strong> set to Cool, at least 3 to 5 degrees below room temperature. Many systems wait a few minutes after a change before the outdoor unit starts.</li>
-<li><strong>Breaker:</strong> the outdoor unit has its own double breaker in your main panel. If it's tripped, reset it once. If it trips again, leave it off and call a technician.</li>
-<li><strong>Disconnect box:</strong> the small gray box on the wall near the outdoor unit. Make sure the pull-out block is fully seated or the switch is on.</li>
-<li><strong>Condensate safety switch:</strong> on many systems, a clogged drain trips a float switch that shuts off the outdoor unit. If the drain pan inside is full, see <a href="ac-leaking-water.html">AC leaking water</a>.</li>
-<li><strong>Look and listen:</strong> is it silent, humming, or clicking? That tells a technician a lot.</li>
+<li>Thermostat: set to Cool, at least 3 to 5 degrees below room temperature. Many systems wait a few minutes after a change before the outdoor unit starts.</li>
+<li>Breaker: the outdoor unit has its own double breaker in your main panel. If it's tripped, reset it once. If it trips again, leave it off and call a technician.</li>
+<li>Disconnect box: the small gray box on the wall near the outdoor unit. Make sure the pull-out block is fully seated or the switch is on.</li>
+<li>Condensate safety switch: on many systems, a clogged drain trips a float switch that shuts off the outdoor unit. If the drain pan inside is full, see <a href="ac-leaking-water.html">AC leaking water</a>.</li>
+<li>Look and listen: is it silent, humming, or clicking? That tells a technician a lot.</li>
 </ol>
 
 <h2>What's probably wrong</h2>
@@ -150,7 +150,7 @@ GUIDES.append(dict(
 </table></div>
 
 <h3>Capacitor</h3>
-<p>The capacitor gives the fan motor and compressor the jolt they need to start. It's the most common reason an outdoor unit won't run, especially after a heat wave. The part itself is cheap, and the repair usually takes under an hour. Details: <a href="ac-capacitor-replacement-cost.html">AC capacitor replacement cost</a>.</p>
+<p>The capacitor gives the fan motor and compressor the jolt they need to start. When an outdoor unit won't run, this is the first part a tech checks, especially after a heat wave. The part itself is cheap, and the repair usually takes under an hour. Details: <a href="ac-capacitor-replacement-cost.html">AC capacitor replacement cost</a>.</p>
 <h3>Contactor</h3>
 <p>The contactor is a switch that sends power to the outdoor unit when the thermostat calls for cooling. Its contacts can burn or pit, or insects can get stuck in it. Rooftop units, like many in <a href="ac-repair-albuquerque-nm.html">Albuquerque</a>, take extra sun and wind.</p>
 <h3>Thermostat wire</h3>
@@ -167,7 +167,7 @@ GUIDES.append(dict(
     title="AC Capacitor Replacement Cost (2026): Prices, Signs & What's Fair",
     description="AC capacitor replacement usually costs $80 to $400, about $175 on average. See what drives the price, the warning signs of a bad capacitor, and when a quote is too high.",
     h1="How much does AC capacitor replacement cost?",
-    tldr=" Most homeowners pay <strong>$80 to $400</strong>, with an average around $175. The capacitor itself costs under $50; the rest is the service call and labor. Nights, weekends and peak heat can push it to $250 to $600.",
+    tldr=" Most people pay <strong>$80 to $400</strong>, and about $175 is typical. The part itself is often under $50. You're mostly paying for the trip and the labor. Call on a Saturday night in July and it can climb to $250 to $600.",
     faqs=[
         ("How much does an AC capacitor cost?", "The part costs about $8 to $50. Installed by a technician, the total is usually $80 to $400, around $175 on average."),
         ("How long do AC capacitors last?", "Typically 5 to 15 years. Heat shortens their life, so they fail sooner in hot climates and in units that sit in direct sun."),
@@ -226,7 +226,7 @@ GUIDES.append(dict(
     title="AC Compressor Replacement Cost (2026): Under Warranty vs. Not",
     description="AC compressor replacement costs about $1,200 to $1,600 on average, and $600 to $1,200 if the part is under warranty. Learn when replacing the whole AC makes more sense.",
     h1="How much does AC compressor replacement cost?",
-    tldr=" Expect about <strong>$1,200 to $1,600</strong> on average for a central AC, with most jobs between <strong>$800 and $2,500</strong>. If the compressor is under warranty, you usually pay only labor and refrigerant, around $600 to $1,200. On a system older than about 10 years, replacing the whole AC is often the better deal.",
+    tldr=" The average is roughly <strong>$1,200 to $1,600</strong> for a central AC, and most jobs fall between <strong>$800 and $2,500</strong>. Still under warranty? Then you're usually paying just labor and refrigerant, about $600 to $1,200. Once a system is past 10 years old, putting a new compressor in it is often throwing good money after bad.",
     faqs=[
         ("How much does it cost to replace an AC compressor?", "National averages from 2026 cost surveys range from about $1,200 (Angi) to $1,550 (This Old House) for a central AC, with most jobs between $800 and $2,500. Large or two-stage units out of warranty can cost more."),
         ("Is it worth replacing the compressor or the whole AC?", "Replacing just the compressor usually makes sense on a newer unit under warranty. On a system over about 10 years old, especially one using R-22 or R-410A refrigerant, replacing the AC is often the smarter investment."),
@@ -283,7 +283,7 @@ GUIDES.append(dict(
     title="Furnace Blowing Cold Air? 8 Causes and What to Check First",
     description="Furnace running but blowing cold air? Check the thermostat fan setting, filter and vent pipes first. Then learn the likely causes, from a dirty flame sensor to a failed igniter.",
     h1="Furnace blowing cold air? Check these first",
-    tldr=" First, make sure the thermostat fan is set to Auto, not On. With On, the blower runs even when the burners are off. Then check the filter and, on high-efficiency furnaces, the vent pipes outside. If it still blows cold, a dirty flame sensor or failed igniter is the most likely cause.",
+    tldr=" Check the thermostat fan setting before anything else. If it says On instead of Auto, the blower runs even when the burners are off, and that air feels cold. After that, look at the filter, and on a high-efficiency furnace, the vent pipes outside. Still cold? A dirty flame sensor or a worn-out igniter is the usual suspect.",
     faqs=[
         ("Why is my furnace blowing cold air?", "The most common reasons are a thermostat fan set to On, a dirty filter causing the furnace to overheat and shut off its burners, a dirty flame sensor, a failed igniter, or a blocked vent or condensate drain on high-efficiency models."),
         ("Is it normal for a furnace to blow cold air at first?", "Yes, briefly. Many furnaces run the burners for 30 to 90 seconds before the blower starts, but some air that's been sitting in the ducts will feel cool for a moment. It should turn warm within a minute or two."),
@@ -293,17 +293,17 @@ GUIDES.append(dict(
     content="""
 <h2>Check these first</h2>
 <ol class="steps">
-<li><strong>Thermostat fan setting:</strong> set it to Auto. On runs the blower nonstop, so you feel cold air between heating cycles.</li>
-<li><strong>Thermostat mode and batteries:</strong> set to Heat, a few degrees above room temperature. Replace weak batteries.</li>
-<li><strong>Air filter:</strong> a clogged filter makes the furnace overheat. A safety switch then shuts off the burners while the blower keeps running, which feels like cold air.</li>
-<li><strong>Vent pipes:</strong> on high-efficiency furnaces, check the two white PVC pipes outside for snow, ice, leaves or nests.</li>
-<li><strong>Furnace switch and door:</strong> make sure the light-style switch near the furnace is on, and the blower door is fully closed. It presses a safety switch.</li>
-<li><strong>Gas supply:</strong> if other gas appliances work, the supply is probably fine. If you smell gas, leave and call for help from outside.</li>
+<li>Thermostat fan setting: set it to Auto. On runs the blower nonstop, so you feel cold air between heating cycles.</li>
+<li>Thermostat mode and batteries: set to Heat, a few degrees above room temperature. Replace weak batteries.</li>
+<li>Air filter: a clogged filter makes the furnace overheat. A safety switch then shuts off the burners while the blower keeps running, which feels like cold air.</li>
+<li>Vent pipes: on high-efficiency furnaces, check the two white PVC pipes outside for snow, ice, leaves or nests.</li>
+<li>Furnace switch and door: make sure the light-style switch near the furnace is on, and the blower door is fully closed. It presses a safety switch.</li>
+<li>Gas supply: if other gas appliances work, the supply is probably fine. If you smell gas, leave and call for help from outside.</li>
 </ol>
 
 <h2>What's likely wrong</h2>
 <h3>Dirty flame sensor</h3>
-<p>The burners light, then shut off after a few seconds because the sensor can't confirm a flame. The blower keeps running and pushes cold air. It's one of the most common, and cheapest, furnace repairs: about $75 to $300.</p>
+<p>The burners light, then shut off after a few seconds because the sensor can't confirm a flame. The blower keeps running and pushes cold air. Luckily it's also one of the cheaper furnace repairs, about $75 to $300.</p>
 <h3>Failed igniter or pilot</h3>
 <p>The furnace tries to start, you may hear clicking, but the burners never light. Hot-surface igniters wear out over time. Replacing one usually costs $150 to $450.</p>
 <h3>Overheating</h3>
@@ -328,7 +328,7 @@ GUIDES.append(dict(
     title="Heat Pump Repair: Common Problems and Costs (2026)",
     description="Heat pump not heating, iced over, or running backup heat nonstop? Learn what's normal, the most common problems, and 2026 heat pump repair costs by part.",
     h1="Heat pump repair: common problems and what they cost",
-    tldr=" Most heat pump repairs cost <strong>$150 to $650</strong>, about $400 on average. Some cool air and a 'whoosh' during defrost cycles are normal in winter. Constant ice, cold air for long stretches, or backup heat running nonstop mean something's wrong.",
+    tldr=" Most heat pump repairs cost <strong>$150 to $650</strong>, and around $400 is typical. In winter, a little cool air and a loud whoosh during defrost are normal. A unit caked in ice, long stretches of cold air, or backup heat that never shuts off are not.",
     faqs=[
         ("How much does heat pump repair cost?", "Most repairs cost $150 to $650, around $400 on average. Small parts like capacitors and contactors are at the low end; reversing valves, coils and compressors cost much more."),
         ("Why is my heat pump blowing cold air in heat mode?", "It may be in a defrost cycle, which is normal and lasts a few minutes. If it continues, likely causes are a stuck reversing valve, low refrigerant, or a thermostat that isn't set up for a heat pump."),
